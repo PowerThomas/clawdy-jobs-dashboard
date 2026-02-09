@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Theme colors for browser UI (including iOS) -->
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0b12" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff5f5" />
+
+    <!-- iOS PWA tweaks -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Clawdy Jobs</title>
+
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">⏱</div>
+        <div>
+          <div class="title">Clawdy Jobs</div>
+          <div class="subtitle">OpenClaw cron jobs (lokaal)</div>
+        </div>
+      </div>
+
+      <div class="actions"></div>
+    </header>
+
+    <!-- update banner removed -->
+
+    <main class="container" id="container">
+      <div class="ptr" id="ptr" aria-hidden="true">
+        <div class="ptrIcon" id="ptrIcon">
+          <div class="ptrGlyph" id="ptrGlyph">↓</div>
+          <div class="ptrSpinner" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img" aria-label="loading">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle class="arc" cx="12" cy="12" r="8"></circle>
+            </svg>
+          </div>
+        </div>
+        <div class="ptrText" id="ptrText">Pull to refresh</div>
+      </div>
+      <section class="status" id="status"></section>
+      <section class="grid" id="grid" aria-live="polite"></section>
+    </main>
+
+    <dialog id="askDlg" class="dlg">
+      <form method="dialog" class="dlgForm" id="askForm">
+        <div class="dlgTitle">Vraag Clawdy</div>
+        <div class="dlgSub" id="askJobTitle"></div>
+        <label class="dlgLabel" for="askText">Vraag</label>
+        <textarea id="askText" class="dlgInput" rows="4" placeholder="Typ je vraag/instructie…" required></textarea>
+        <div class="dlgActions">
+          <button class="btn" type="button" id="askCancelBtn">Annuleer</button>
+          <button class="btn primary" id="askSendBtn" type="submit">Verstuur</button>
+        </div>
+        <div class="dlgHint">Antwoord komt altijd via Telegram.</div>
+      </form>
+    </dialog>
+
+    <template id="jobCardTpl">
+      <article class="card">
+        <div class="cardHeader">
+          <div class="cardTitle"></div>
+          <div class="cardHeaderRight">
+            <button class="askBtn" type="button" title="Vraag Clawdy" aria-label="Vraag Clawdy">
+              <span aria-hidden="true">💬</span>
+            </button>
+            <div class="pill"></div>
+          </div>
+        </div>
+        <dl class="meta">
+          <div><dt>Schema</dt><dd class="schedule"></dd></div>
+          <div><dt>Volgende run</dt><dd class="nextRun"></dd></div>
+          <div><dt>Target</dt><dd class="target"></dd></div>
+        </dl>
+        <details class="details">
+          <summary>Details</summary>
+          <pre class="json"></pre>
+        </details>
+      </article>
+    </template>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

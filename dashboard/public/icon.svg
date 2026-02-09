@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="15%" r="90%">
+      <stop offset="0" stop-color="#ff5a5a" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#c81d1d" stop-opacity="1"/>
+      <stop offset="1" stop-color="#2b0b0b" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- app tile -->
+  <rect x="18" y="18" width="220" height="220" rx="54" fill="url(#bg)" filter="url(#soft)"/>
+  <rect x="30" y="30" width="196" height="196" rx="48" fill="#0b1020" fill-opacity="0.32" stroke="#ffffff" stroke-opacity="0.10"/>
+  <path d="M40 48 C 80 14, 150 14, 216 56" fill="url(#shine)" opacity="0.65"/>
+
+  <!-- simple "Clawdy" crab mascot -->
+  <g transform="translate(0,2)">
+    <!-- body -->
+    <ellipse cx="128" cy="124" rx="78" ry="68" fill="#ff3b3b" opacity="0.95"/>
+    <ellipse cx="128" cy="132" rx="70" ry="58" fill="#ff6b6b" opacity="0.15"/>
+
+    <!-- antennae -->
+    <path d="M92 78 C 78 58, 70 50, 56 46" fill="none" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round"/>
+    <path d="M164 78 C 178 58, 186 50, 200 46" fill="none" stroke="#ff3b3b" stroke-width="10" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <circle cx="102" cy="112" r="20" fill="#0a0f1f"/>
+    <circle cx="154" cy="112" r="20" fill="#0a0f1f"/>
+    <circle cx="96" cy="106" r="6" fill="#7ff3ff" opacity="0.9"/>
+    <circle cx="148" cy="106" r="6" fill="#7ff3ff" opacity="0.9"/>
+
+    <!-- claws -->
+    <path d="M60 136 C 36 132, 30 154, 46 168 C 64 184, 92 170, 88 150" fill="#ff3b3b" opacity="0.95"/>
+    <path d="M196 136 C 220 132, 226 154, 210 168 C 192 184, 164 170, 168 150" fill="#ff3b3b" opacity="0.95"/>
+
+    <!-- feet -->
+    <rect x="96" y="182" width="22" height="18" rx="6" fill="#ff3b3b" opacity="0.95"/>
+    <rect x="138" y="182" width="22" height="18" rx="6" fill="#ff3b3b" opacity="0.95"/>
+  </g>
+
+  <!-- label -->
+  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial" font-weight="800" text-anchor="middle">
+    <text x="128" y="228" font-size="24" fill="#ffffff" fill-opacity="0.92" letter-spacing="0.5">Clawdy</text>
+  </g>
+</svg>

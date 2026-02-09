@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenClaw Cron Dashboard (local)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/<user>/<openclaw-workspace>
+ExecStart=/usr/bin/node /home/<user>/<openclaw-workspace>/dashboard/server.mjs
+Restart=on-failure
+RestartSec=2
+Environment=PORT=8787
+Environment=HOST=0.0.0.0
+# If openclaw isn't on PATH, set this:
+# Environment=OPENCLAW_BIN=/home/<user>/.npm-global/bin/openclaw
+
+[Install]
+WantedBy=default.target
