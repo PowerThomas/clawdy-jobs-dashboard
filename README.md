@@ -41,8 +41,16 @@ systemctl --user enable --now openclaw-cron-dashboard.service
 ## PWA
 Open the dashboard in Safari/Chrome and use **Add to Home Screen**.
 
-## Security notes
-This is intended for **local LAN** use. If you expose it externally, put it behind your own auth / reverse proxy.
+## Security notes (belangrijk)
+This dashboard is intended for **local LAN** use.
+
+If you expose it publicly on the internet **without auth**, attackers could:
+- View your cron jobs
+- Trigger `/api/ask` to make your bot send messages
+
+**Recommendations:**
+- Keep it LAN‑only (no port forwarding)
+- If you must expose it, put it behind auth (Cloudflare Access / basic auth / VPN)
 
 ---
 Made for OpenClaw operators who want a clean status view of cron automation.
